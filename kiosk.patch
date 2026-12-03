@@ -1,0 +1,20 @@
+diff --git a/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.cpp b/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.cpp
+--- a/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.cpp
++++ b/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.cpp
+@@ -260,1 +260,7 @@
++    Result SetSysMitmService::GetQuestFlag(sf::Out<bool> out){
++        out.SetValue(false);
++
++        R_SUCCEED();
++    }
++
+     Result SetSysMitmService::GetDebugModeFlag(sf::Out<bool> out) {
+diff --git a/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.hpp b/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.hpp
+--- a/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.hpp
++++ b/stratosphere/ams_mitm/source/set_mitm/setsys_mitm_service.hpp
+@@ -25,1 +25,2 @@
+     AMS_SF_METHOD_INFO(C, H, 38, Result, GetSettingsItemValue,        (sf::Out<u64> out_size, const sf::OutBuffer &out, const ams::settings::SettingsName &name, const ams::settings::SettingsItemKey &key), (out_size, out, name, key)) \
++    AMS_SF_METHOD_INFO(C, H, 47, Result, GetQuestFlag,                (sf::Out<bool> out),                                                                                                                   (out))                      \
+@@ -50,1 +51,2 @@
++            Result GetQuestFlag(sf::Out<bool> out);
+             Result GetDebugModeFlag(sf::Out<bool> out);
