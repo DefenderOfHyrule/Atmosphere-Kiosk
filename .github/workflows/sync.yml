@@ -33,7 +33,7 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
-          git fetch -q --tags -- "$UPSTREAM" "${REF:-master}"
+          git fetch -q --no-tags -- "$UPSTREAM" "${REF:-master}"
           git merge -q -s ours --no-commit --allow-unrelated-histories FETCH_HEAD
           mkdir /tmp/ams
           git archive FETCH_HEAD | tar -x -C /tmp/ams
@@ -42,6 +42,6 @@ jobs:
           rsync -a --delete --exclude=/.git --exclude=/.github/workflows --exclude=/kiosk.patch --exclude=/README.md /tmp/ams/ ./
           git add -Af
           if git diff --cached --quiet && ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then exit 0; fi
-          git commit -qm "Sync upstream Atmosphère $(git describe --tags FETCH_HEAD) with kiosk patch"
+          git commit -qm "Sync upstream Atmosphère ${REF:-master} ($(git rev-parse --short FETCH_HEAD)) with kiosk patch"
           git push -q
           gh workflow run kip.yml --ref "$GITHUB_REF_NAME"
