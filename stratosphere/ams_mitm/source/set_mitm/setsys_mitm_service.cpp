@@ -257,6 +257,12 @@ namespace ams::mitm::settings {
         R_SUCCEED();
     }
 
+    Result SetSysMitmService::GetQuestFlag(sf::Out<bool> out){
+        out.SetValue(false);
+
+        R_SUCCEED();
+    }
+
     Result SetSysMitmService::GetDebugModeFlag(sf::Out<bool> out) {
         /* If we're not processing for am, just return the real flag value. */
         R_UNLESS(m_client_info.program_id == ncm::SystemProgramId::Am, sm::mitm::ResultShouldForwardToSession());
@@ -266,12 +272,6 @@ namespace ams::mitm::settings {
         settings::fwdbg::GetSettingsItemValue(std::addressof(en), sizeof(en), "atmosphere", "enable_am_debug_mode");
 
         out.SetValue(en != 0);
-        R_SUCCEED();
-    }
-
-    Result SetSysMitmService::GetQuestFlag(sf::Out<bool> out){
-        out.SetValue(false);
-
         R_SUCCEED();
     }
 
