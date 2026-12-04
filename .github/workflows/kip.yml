@@ -23,7 +23,7 @@ jobs:
             git config --global --add safe.directory "*"
             dkp-pacman -Syu --noconfirm
             dkp-pacman -S --needed --noconfirm switch-tools
-            git clone -q https://github.com/switchbrew/libnx.git /tmp/libnx && git -C /tmp/libnx checkout -q b156b4774fb2df7b93402169509266da7547fc4c
+            git clone -q --depth 1 https://github.com/switchbrew/libnx.git /tmp/libnx
             make -C /tmp/libnx -j"$(nproc)" install
             make -C stratosphere/ams_mitm -j"$(nproc)"
             chown -R "$OWNER" /work
