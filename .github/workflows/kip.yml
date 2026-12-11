@@ -5,6 +5,10 @@ on:
     branches: ['**']
     tags: ['*-kip']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create, must end in -kip (leave empty to only build)'
+        required: false
 
 permissions:
   contents: write
@@ -36,10 +40,12 @@ jobs:
           path: ams_mitm.kip
 
       - name: Publish release
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' || endsWith(inputs.tag, '-kip')
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           notes="Make a kips folder in sd:/atmosphere/ and drop the ams_mitm.kip file in sd:/atmosphere/kips/. Make sure you're using the hekate_ipl.ini from the NH server guide."
-          gh release create "$GITHUB_REF_NAME" ams_mitm.kip --title "$GITHUB_REF_NAME" --notes "$notes" \
-            || gh release upload "$GITHUB_REF_NAME" ams_mitm.kip --clobber
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes "$notes"
+          [ -n "$(gh release view "$TAG" --json body --jq .body)" ] || gh release edit "$TAG" --notes "$notes"
+          gh release upload "$TAG" ams_mitm.kip --clobber
